@@ -36,12 +36,12 @@ KNOWN_MODELS = {
     "glm-5.2": {"levels": ["medium"], "default": "medium", "image": False},
     "glm-5.3": {"levels": ["medium"], "default": "medium", "image": False},
     "glm-5.4": {"levels": ["medium"], "default": "medium", "image": True},
-    "deepseek-v4-pro": {"levels": ["low", "high", "max"], "default": "high", "image": False},
-    "deepseek-v4-pro-0813": {"levels": ["low", "high", "max"], "default": "high", "image": False},
-    "deepseek-v4-flash-0731": {"levels": ["low", "high", "max"], "default": "high", "image": False},
-    "deepseek-v4.1-flash": {"levels": ["low", "high", "max"], "default": "high", "image": True},
-    "deepseek-v4.1-flash-1017": {"levels": ["low", "high", "max"], "default": "high", "image": False},
-    "deepseek-v4.1-flash-1214": {"levels": ["low", "high", "max"], "default": "high", "image": False},
+    "deepseek-v4-pro": {"levels": ["low", "high", "xhigh"], "default": "high", "image": False},
+    "deepseek-v4-pro-0813": {"levels": ["low", "high", "xhigh"], "default": "high", "image": False},
+    "deepseek-v4-flash-0731": {"levels": ["low", "high", "xhigh"], "default": "high", "image": False},
+    "deepseek-v4.1-flash": {"levels": ["low", "high", "xhigh"], "default": "high", "image": True},
+    "deepseek-v4.1-flash-1017": {"levels": ["low", "high", "xhigh"], "default": "high", "image": False},
+    "deepseek-v4.1-flash-1214": {"levels": ["low", "high", "xhigh"], "default": "high", "image": False},
 }
 
 DEFAULT_CAPABILITIES = {"levels": ["low", "medium", "high"], "default": "medium", "image": False}
