@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QwenCloud Token Plan · Codex 模型目录</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; }
+    h1 { font-size: 1.35rem; }
+    .meta { color: #59636e; font-size: .9rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .92rem; }
+    th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid #d1d9e0; }
+    code { background: #f6f8fa; padding: .1rem .3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>QwenCloud Token Plan · Codex 模型目录</h1>
+  <p class="meta">自动由 GitHub Actions 定时生成 · <a href="catalog.json">catalog.json</a></p>
+  <table>
+    <thead><tr><th>模型 (slug)</th><th>默认推理</th><th>支持档位</th><th>输入模态</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script>
+    fetch("catalog.json").then(r => r.json()).then(data => {
+      const rows = document.getElementById("rows");
+      for (const m of data.models || []) {
+        const tr = document.createElement("tr");
+        const cells = [
+          m.slug,
+          m.default_reasoning_level || "-",
+          (m.supported_reasoning_levels || []).map(l => l.effort).join(", "),
+          (m.input_modalities || []).join(", ")
+        ];
+        cells.forEach((text, i) => {
+          const td = document.createElement("td");
+          if (i === 0) { const code = document.createElement("code"); code.textContent = text; td.appendChild(code); }
+          else td.textContent = text;
+          tr.appendChild(td);
+        });
+        rows.appendChild(tr);
+      }
+    });
+  </script>
+</body>
+</html>
